@@ -1,0 +1,6 @@
+/target
+/.idea
+
+# pixi environments
+.pixi
+*.egg-info

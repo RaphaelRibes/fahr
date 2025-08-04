@@ -1,0 +1,34 @@
+# config.yaml
+# Fichier de configuration pour le pipeline Snakemake d'analyse de variants
+
+# --- Chemins d'accès ---
+# Chemin vers le répertoire principal contenant les données de mapping
+# Snakemake l'utilisera pour trouver les fichiers VCF d'entrée.
+base_dir: "/storage/replicated/cirad/projects/GE2POP/2024_AGRODIV/02_results/05_results_on_calling/"
+
+# Répertoire où tous les résultats seront écrits
+output_dir: "./results"
+
+# --- Outils Externes ---
+# Chemin vers l'exécutable RHetA.
+# Assurez-vous que ce binaire est compilé et accessible.
+rheta_executable: "./script/RHetA"
+
+# --- Paramètres de Filtrage ---
+# Seuil de profondeur de couverture (Depth of Coverage)
+dp_min: 5
+dp_max: 30
+
+# Seuil de qualité (QUAL)
+# QUAL pour les lectures courtes (short reads)
+qual_default: 30
+# QUAL pour les lectures longues (long reads). La logique est incluse pour correspondre
+# au script original, même si le nom de fichier est toujours 'joint_calls.vcf.gz'.
+qual_long_read: 0
+
+# --- Comparaisons à effectuer ---
+# Liste des dossiers de comparaison à analyser. Le pipeline trouvera
+# les populations communes à tous ces dossiers.
+comparisons:
+  - "A17-vs-short_reads"
+  - "assembly-vs-short_reads"

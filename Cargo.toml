@@ -1,0 +1,9 @@
+[package]
+name = "RHetA"
+version = "0.1.0"
+edition = "2021" # 2024 is not stable yet, 2021 is the current standard
+
+[dependencies]
+noodles-vcf = "0.80.0"
+clap = { version = "4.5.4", features = ["derive"] }
+flate2 = "1.0.30"

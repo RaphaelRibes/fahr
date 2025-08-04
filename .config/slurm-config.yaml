@@ -1,0 +1,25 @@
+# slurm-config.yaml
+# Configuration des ressources pour l'exécution sur un cluster SLURM
+
+# Paramètres par défaut pour toutes les règles, sauf si surchargés
+__default__:
+  cpus: 1
+  mem: "4G"
+  job_name: "snakemake.{rule}.{wildcards}"
+  output: "slurm_logs/{rule}-{wildcards}.out"
+  error: "slurm_logs/{rule}-{wildcards}.err"
+
+# Ressources spécifiques pour la règle 'filter_vcf'
+filter_vcf:
+  cpus: 2
+  mem: "10G"
+
+# Ressources pour RHetA (à ajuster selon ses besoins)
+run_rheta:
+  cpus: 1
+  mem: "16G"
+
+# Ressources pour le plotting (généralement faibles)
+plot_results:
+  cpus: 1
+  mem: "2G"
