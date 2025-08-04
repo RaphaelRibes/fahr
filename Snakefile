@@ -10,7 +10,7 @@ from snakemake.io import expand
 configfile: ".config/master-config.yaml"
 
 BASE_DIR = config["base_dir"]
-OUTPUT_DIR = config["output_dir"]
+OUTPUT_DIR = "results"
 COMPARISONS = config["comparisons"]
 
 def find_common_pops(base_path, comparison_dirs):
@@ -29,9 +29,10 @@ def find_common_pops(base_path, comparison_dirs):
     print(f"Populations communes trouvées : {list(common_set)}")
     return list(common_set)
 
-COMMON_POPS = find_common_pops(BASE_DIR, COMPARISONS)
+# Renommage de COMMON_POPS en COMMON_POPULATIONS pour la clarté
+COMMON_POPULATIONS = find_common_pops(BASE_DIR, COMPARISONS)
 
-if not COMMON_POPS:
+if not COMMON_POPULATIONS:
     raise SystemExit("Erreur : Aucune population commune n'a été trouvée. Vérifiez vos répertoires d'entrée.")
 
 
@@ -45,9 +46,9 @@ rule all:
 
 rule filter_vcf:
     input:
-        vcf=os.path.join(BASE_DIR, "{comparison}", "{pop}", "GLNEXUS", "joint_calls.vcf.gz")
+        vcf=os.path.join(BASE_DIR, "{comparison}", "{population}", "GLNEXUS", "joint_calls.vcf.gz")
     output:
-        filtered_vcf=os.path.join(OUTPUT_DIR, "pop_filtered", "{pop}_{comparison}_filtered.vcf.gz")
+        filtered_vcf=os.path.join(OUTPUT_DIR, "filtered", "{population}_{comparison}_filtered.vcf.gz")
     params:
         dp_min=config["dp_min"],
         dp_max=config["dp_max"],
@@ -56,42 +57,35 @@ rule filter_vcf:
     resources:
         mem_mb=10000
     log:
-        os.path.join(OUTPUT_DIR, "logs", "filter_vcf", "{pop}_{comparison}.log")
+        os.path.join(OUTPUT_DIR, "logs", "filter_vcf", "{population}_{comparison}.log")
     shell:
         """
-        tmp_depth_filtered=$(mktemp --suffix=.vcf.gz)
-        pixi run bcftools filter --threads {threads} -Oz -o $tmp_depth_filtered \
-            -e 'FORMAT/DP < {params.dp_min} | FORMAT/DP > {params.dp_max}' {input.vcf} > {log} 2>&1
-        pixi run bcftools view --threads {threads} -m2 -M2 --types snps \
-            -i 'QUAL >= {params.qual}' $tmp_depth_filtered \
-            -Oz -o {output.filtered_vcf} >> {log} 2>&1
-        rm $tmp_depth_filtered
+        ./scripts/filter_vcf.py \
+        {input.vcf} \
+        {output.filtered_vcf} \
+        --dp_min {params.dp_min} \
+        --dp_max {params.dp_max} \
+        --qual {params.qual} \
         """
 
-# Règle "run_rheta" (MODIFIÉE) : S'exécute pour chaque fichier VCF.
 rule run_rheta:
     input:
-        vcf=os.path.join(OUTPUT_DIR, "pop_filtered", "{pop}_{comparison}_filtered.vcf.gz")
+        vcf=os.path.join(OUTPUT_DIR, "filtered", "{population}_{comparison}_filtered.vcf.gz")
     output:
-        # La sortie est maintenant un fichier de résultat spécifique (ex: .csv).
-        counted_file=os.path.join(OUTPUT_DIR, "counted", "{pop}_{comparison}_results.csv")
+        counted_file=os.path.join(OUTPUT_DIR, "counted", "{population}_{comparison}_results.tsv")
     params:
         rheta_tool=config["rheta_executable"]
     log:
-        os.path.join(OUTPUT_DIR, "logs", "run_rheta", "{pop}_{comparison}.log")
+        os.path.join(OUTPUT_DIR, "logs", "run_rheta", "{population}_{comparison}.log")
     shell:
         """
-        # Exécute RHetA sur un seul fichier d'entrée.
-        # Assurez-vous que les arguments --input et --output correspondent à votre outil.
         {params.rheta_tool} --input {input.vcf} --output {output.counted_file} > {log} 2>&1
         """
 
-# Règle "plot_results" (MODIFIÉE) : Agrège tous les résultats individuels.
 rule plot_results:
     input:
-        # Dépend de la liste de TOUS les fichiers de résultats générés par RHetA.
-        result_files=expand(os.path.join(OUTPUT_DIR, "counted", "{pop}_{comparison}_results.csv"),
-                            pop=COMMON_POPS,
+        result_files=expand(os.path.join(OUTPUT_DIR, "counted", "{population}_{comparison}_results.tsv"),
+                            population=COMMON_POPULATIONS,
                             comparison=COMPARISONS)
     output:
         report=os.path.join(OUTPUT_DIR, "plots", "results.html")

@@ -6,6 +6,8 @@ version = "0.1.0"
 
 [tasks]
 plotit = "python plotit.py"
+snakemake = "python -s -m snakemake"
+dry-run = "python -s -m snakemake -n --cores 1"
 
 [dependencies]
 bcftools = ">=1.9,<2"

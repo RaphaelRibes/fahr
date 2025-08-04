@@ -12,7 +12,7 @@ echo "Processing pop: $basefolder"
 DP_MAX=${3}
 DP_MIN=${4}
 
-QUAL=30
+QUAL=${5}
 # if the end of the file is long_read, then the depth filter is set to 20, otherwise it is set to 10
 if [[ "$basefile" == *long_read* ]]; then
   QUAL=0
