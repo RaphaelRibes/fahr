@@ -12,7 +12,7 @@ output_dir: "./results"
 # --- Outils Externes ---
 # Chemin vers l'exécutable RHetA.
 # Assurez-vous que ce binaire est compilé et accessible.
-rheta_executable: "./script/RHetA"
+rheta_executable: "./scripts/RHetA"
 
 # --- Paramètres de Filtrage ---
 # Seuil de profondeur de couverture (Depth of Coverage)
@@ -29,6 +29,6 @@ qual_long_read: 0
 # --- Comparaisons à effectuer ---
 # Liste des dossiers de comparaison à analyser. Le pipeline trouvera
 # les populations communes à tous ces dossiers.
-comparisons:
+comparaisons:
   - "A17-vs-short_reads"
   - "assembly-vs-short_reads"
