@@ -5,7 +5,7 @@ BINARY_NAME=RHetA
 # The directory to move the binary to.
 SCRIPTS_DIR=scripts
 
-.PHONY: all build clean
+.PHONY: all build clean snakemake
 
 all: build
 
@@ -17,9 +17,16 @@ build:
 	mv target/release/$(BINARY_NAME) $(SCRIPTS_DIR)/
 	@echo "Done. Binary is at $(SCRIPTS_DIR)/$(BINARY_NAME)"
 
+snakemake: $(SCRIPTS_DIR)/$(BINARY_NAME)
+	chmod +x $(SCRIPTS_DIR)/*
+	@echo "Running Snakemake pipeline in pixi environment..."
+	pixi run snakemake $(ARGS)
+
+$(SCRIPTS_DIR)/$(BINARY_NAME):
+	$(MAKE) build
+
 clean:
 	@echo "Cleaning up..."
 	cargo clean
 	rm -f $(SCRIPTS_DIR)/$(BINARY_NAME)
 	@echo "Done."
-
