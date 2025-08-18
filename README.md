@@ -14,7 +14,7 @@ This will compile the Rust program in release mode and move the binary to the `s
 
 ## Usage
 
-After building, you can run the program like this:
+After building, you can run the program like this for one population:
 
 ```sh
 ./scripts/RHetA
@@ -24,22 +24,16 @@ After building, you can run the program like this:
 
 This project uses Snakemake for workflow management, run within a `pixi` environment.
 
-To execute the Snakemake pipeline, use the provided script. First, make it executable:
+To execute the Snakemake pipeline, use the following make command (you can pass any Snakemake arguments via the `ARGS` variable):
 
 ```sh
-chmod +x scripts/*
-```
-
-Then, run the pipeline, passing any Snakemake arguments to the script:
-
-```sh
-./scripts/run_snakemake.sh [snakemake_options]
+make snakemake ARGS="[snakemake_options]"
 ```
 
 For example, to perform a dry run of the pipeline:
 
 ```sh
-./scripts/run_snakemake.sh -n
+make snakemake ARGS="-n"
 ```
 
 ## Cleaning
