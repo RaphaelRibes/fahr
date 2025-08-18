@@ -36,6 +36,12 @@ For example, to perform a dry run of the pipeline:
 make snakemake ARGS="-n"
 ```
 
+Or just to run the pipeline:
+
+```sh
+make snakemake
+```
+
 ## Cleaning
 
 To remove the build artifacts and the binary from the `scripts` directory, run:
