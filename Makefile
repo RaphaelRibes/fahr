@@ -20,7 +20,7 @@ build:
 snakemake: $(SCRIPTS_DIR)/$(BINARY_NAME)
 	chmod +x $(SCRIPTS_DIR)/*
 	@echo "Running Snakemake pipeline in pixi environment..."
-	pixi run snakemake $(ARGS)
+	pixi run run-slurm $(ARGS)
 
 $(SCRIPTS_DIR)/$(BINARY_NAME):
 	$(MAKE) build
