@@ -1,6 +1,6 @@
 # The name of your binary.
 # You might need to change this if your crate name in Cargo.toml is different.
-BINARY_NAME=RHetA
+BINARY_NAME=FAHR
 
 # The directory to move the binary to.
 SCRIPTS_DIR=scripts

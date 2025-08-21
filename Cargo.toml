@@ -1,6 +1,6 @@
 [package]
-name = "RHetA"
-version = "0.1.0"
+name = "FAHR"
+version = "0.9.0"
 edition = "2021" # 2024 is not stable yet, 2021 is the current standard
 
 [dependencies]

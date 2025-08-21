@@ -1,5 +1,5 @@
 # Snakefile
-# Pipeline pour le filtrage de VCF et l'analyse d'hétérozygotie avec RHetA.
+# Pipeline pour le filtrage de VCF et l'analyse d'hétérozygotie avec FAHR.
 
 import os
 from snakemake.io import expand
@@ -70,18 +70,18 @@ rule filter_vcf:
         {params.qual} \
         """
 
-rule run_rheta:
+rule run_fahr:
     input:
         vcf=os.path.join(OUTPUT_DIR, "filtered", "{population}_{comparaison}_filtered.vcf.gz")
     output:
         counted_file=os.path.join(OUTPUT_DIR, "counted", "{comparaison}_{population}_results.tsv")
     params:
-        rheta_tool=config["rheta_executable"]
+        fahr_tool=config["fahr_executable"]
     log:
-        os.path.join(OUTPUT_DIR, "logs", "run_rheta", "{comparaison}_{population}.log")
+        os.path.join(OUTPUT_DIR, "logs", "run_fahr", "{comparaison}_{population}.log")
     shell:
         """
-        {params.rheta_tool} --input {input.vcf} --output {output.counted_file} > {log} 2>&1
+        {params.fahr_tool} --input {input.vcf} --output {output.counted_file} > {log} 2>&1
         """
 
 rule plot_results:

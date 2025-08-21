@@ -1,5 +1,6 @@
-# RHetA
+# Filtre les variants et Analyse l'Hétérozygotie Résiduelle (FAHR)
 
+Filter variants and analyze residual heterozygosity in VCF files.
 Takes the final vcf of each pops, calculate the residual heterozygotie after some filtering steps.
 
 ## Building
@@ -17,7 +18,7 @@ This will compile the Rust program in release mode and move the binary to the `s
 After building, you can run the program like this for one population:
 
 ```sh
-./scripts/RHetA
+./scripts/FARH
 ```
 
 ## Running Snakemake

@@ -10,9 +10,9 @@ base_dir: "/storage/replicated/cirad/projects/GE2POP/2024_AGRODIV/02_results/05_
 output_dir: "./results"
 
 # --- Outils Externes ---
-# Chemin vers l'exécutable RHetA.
+# Chemin vers l'exécutable FAHR.
 # Assurez-vous que ce binaire est compilé et accessible.
-rheta_executable: "./scripts/RHetA"
+fahr_executable: "./scripts/FAHR"
 
 # --- Paramètres de Filtrage ---
 # Seuil de profondeur de couverture (Depth of Coverage)
