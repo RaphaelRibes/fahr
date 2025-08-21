@@ -11,7 +11,7 @@ To build the project, run the following command from the root directory:
 make
 ```
 
-This will compile the Rust program in release mode and move the binary to the `scripts/` directory. The final executable will be located at `scripts/RHetA`.
+This will compile the Rust program in release mode and move the binary to the `scripts/` directory. The final executable will be located at `scripts/FARH`.
 
 ## Usage
 
